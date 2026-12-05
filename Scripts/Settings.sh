@@ -31,6 +31,16 @@ sed -i "s/192\.168\.[0-9]*\.[0-9]*/$WRT_IP/g" $CFG_FILE
 #修改默认主机名
 sed -i "s/hostname='.*'/hostname='$WRT_NAME'/g" $CFG_FILE
 
+#TCP 优化（2026-12-06 4号）
+mkdir -p ./files/etc/sysctl.d
+cat > ./files/etc/sysctl.d/13-tcp-tune.conf <<'EOF'
+net.ipv4.tcp_mtu_probing=1
+net.ipv4.tcp_slow_start_after_idle=0
+net.ipv4.tcp_fastopen=3
+net.core.wmem_max=8388608
+net.netfilter.nf_flowtable_tcp_timeout=300
+EOF
+
 #配置文件修改
 echo "CONFIG_PACKAGE_luci=y" >> ./.config
 echo "CONFIG_LUCI_LANG_zh_Hans=y" >> ./.config
