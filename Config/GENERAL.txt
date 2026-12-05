@@ -13,6 +13,9 @@ CONFIG_PACKAGE_nginx-ssl-util=y
 CONFIG_PACKAGE_nlbwmon=y
 CONFIG_PACKAGE_luci-app-nlbwmon=y
 CONFIG_PACKAGE_irqbalance=y
+# python3/clashoo 依赖
+CONFIG_PACKAGE_libffi=y
+CONFIG_PACKAGE_libffi-dev=y
 CONFIG_PACKAGE_luci-app-irqbalance=y
 # Tailscale
 CONFIG_PACKAGE_tailscale=y
