@@ -183,6 +183,9 @@ jobs:
 
           make defconfig -j$(nproc) && make clean -j$(nproc)
 
+          echo "=== PY3 DEBUG ==="
+          grep -iE "CONFIG_PACKAGE_(python3|libffi)|CONFIG_PACKAGE_.*python" .config | head -20 || true
+
       - name: Download Packages
         if: env.WRT_TEST != 'true'
         run: |
