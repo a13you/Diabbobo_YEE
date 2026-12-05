@@ -36,9 +36,7 @@ mkdir -p ./files/etc/sysctl.d
 cat > ./files/etc/sysctl.d/13-tcp-tune.conf <<'EOF'
 net.ipv4.tcp_mtu_probing=1
 net.ipv4.tcp_slow_start_after_idle=0
-net.ipv4.tcp_fastopen=3
 net.core.wmem_max=8388608
-net.netfilter.nf_flowtable_tcp_timeout=300
 EOF
 
 #配置文件修改
